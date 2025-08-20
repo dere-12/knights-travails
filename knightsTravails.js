@@ -28,12 +28,10 @@ function knightMoves(start, end) {
 
   while (queue.length > 0) {
     const [currentSquare, path] = queue.shift();
-    console.log("inside while loop");
     for (const [dx, dy] of knightMovesOffsets) {
       const nextX = currentSquare[0] + dx;
       const nextY = currentSquare[1] + dy;
       const nextSquare = [nextX, nextY];
-      console.log("inside for loop");
 
       if (isValidMove(nextSquare)) {
         const nextSquareString = JSON.stringify(nextSquare);
@@ -60,13 +58,49 @@ function isValidMove(coord) {
   return x >= 0 && x < 8 && y >= 0 && y < 8;
 }
 
-// const v = knightMoves([3, 3], [0, 0]);
-// console.log(v);
+console.log("\n ************* Knight's Travails Test Cases *************");
 
-const path2 = knightMoves([0, 0], [10, 0]);
+console.log("\n ----- Path from [3, 3] to [4, 3] -----");
+const path1 = knightMoves([3, 3], [4, 3]);
+if (path1) {
+  console.log(`You made it in ${path1.length - 1} moves! Here's your path:`);
+  path1.forEach((square) => console.log(square));
+} else {
+  console.log("No path found.");
+}
+
+console.log("\n ----- Path from [0, 0] to [0, 7] -----");
+const path2 = knightMoves([0, 0], [0, 7]);
 if (path2) {
   console.log(`You made it in ${path2.length - 1} moves! Here's your path:`);
   path2.forEach((square) => console.log(square));
+} else {
+  console.log("No path found.");
+}
+
+console.log("\n ----- Path from [0, 0] to [0, 0] -----");
+const path3 = knightMoves([0, 0], [0, 0]);
+if (path3) {
+  console.log(`You made it in ${path3.length - 1} moves! Here's your path:`);
+  path3.forEach((square) => console.log(square));
+} else {
+  console.log("No path found.");
+}
+
+console.log("\n ----- Path from [10, 0] to [3, 3] -----");
+const path4 = knightMoves([10, 0], [3, 3]);
+if (path4) {
+  console.log(`You made it in ${path4.length - 1} moves! Here's your path:`);
+  path4.forEach((square) => console.log(square));
+} else {
+  console.log("No path found.");
+}
+
+console.log("\n ----- Path from [7, 0] to [0, 7] -----");
+const path5 = knightMoves([7, 0], [0, 7]);
+if (path5) {
+  console.log(`You made it in ${path5.length - 1} moves! Here's your path:`);
+  path5.forEach((square) => console.log(square));
 } else {
   console.log("No path found.");
 }
